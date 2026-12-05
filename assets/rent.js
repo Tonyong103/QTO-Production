@@ -179,6 +179,14 @@
   }, true);
   $$('[data-open]').forEach(function (c) { c.addEventListener('keydown', function (e) { if ((e.key === 'Enter' || e.key === ' ') && e.target === c) { e.preventDefault(); openRd(c.getAttribute('data-open')); } }); });
 
+  // category chips for single items
+  $$('[data-rcat]').forEach(function (b) { b.addEventListener('click', function () {
+    var k = b.getAttribute('data-rcat');
+    $$('[data-rcat]').forEach(function (x) { x.classList.toggle('on', x === b); });
+    $$('.ri-group').forEach(function (g) { g.classList.toggle('hide', !!k && g.getAttribute('data-cat') !== k); var h = g.querySelector('.ri-gh'); if (h) h.style.display = k ? 'none' : ''; });
+    var top = document.getElementById('items').getBoundingClientRect().top + scrollY - 70; if (scrollY > top) scrollTo({ top: top, behavior: 'smooth' });
+  }); });
+
   // ---------- item / set detail (opens when the card is clicked) ----------
   var rd = $('#rd');
   function openRd(key) {
